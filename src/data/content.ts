@@ -1,8 +1,6 @@
 // All website text lives here. Edit this file to update the site;
 // the layout components read from it and do not need to change.
 
-import type { IconName } from '../components/Icon';
-
 export type Category = 'genai' | 'software' | 'web';
 
 export const categoryLabels: Record<Category, string> = {
@@ -34,7 +32,6 @@ export const navLinks = [
 ];
 
 export const hero = {
-  label: 'Gen AI  |  Web Development',
   headline: 'Gen AI Engineer & Web Developer',
   subtext:
     'I engineer AI agents, RAG pipelines, and LLM-\u2060powered applications, alongside fast, responsive websites that load quickly and read clearly on every device.',
@@ -58,19 +55,17 @@ export const techStrip = [
 
 // Section labels, headings and short intros.
 export const sections = {
-  about: { label: 'About', title: 'The craft behind the code' },
+  about: { title: 'The craft behind the code' },
   services: {
-    label: 'Services',
     title: 'What I can help with',
     intro: 'Intelligent AI solutions and high-\u2060performance websites, built with purpose.',
   },
   projects: {
-    label: 'Projects',
     title: "Things I've built",
     intro: 'AI systems and web experiences engineered to solve real problems.',
   },
-  skills: { label: 'Skills', title: 'Tools and technologies' },
-  experience: { label: 'Experience', title: "Where I've worked" },
+  skills: { title: 'Tools and technologies' },
+  experience: { title: "Where I've worked" },
 };
 
 export const about =
@@ -85,7 +80,6 @@ export const aboutFacts = [
 ];
 
 export interface Service {
-  icon: IconName;
   title: string;
   text: string;
 }
@@ -95,17 +89,14 @@ export const services: { group: string; items: Service[] }[] = [
     group: 'Gen AI',
     items: [
       {
-        icon: 'agent',
         title: 'AI Agent Engineering',
         text: 'Build single and multi-\u2060agent systems with tool integration, persistent memory, and reliable guardrails.',
       },
       {
-        icon: 'search',
         title: 'RAG & LLM Integration',
         text: 'Connect your data to LLM-\u2060powered applications through contextual retrieval and intelligent search.',
       },
       {
-        icon: 'chat',
         title: 'AI Chatbots & Assistants',
         text: 'Create conversational assistants that deliver relevant answers from your content and knowledge sources.',
       },
@@ -115,17 +106,14 @@ export const services: { group: string; items: Service[] }[] = [
     group: 'Web Development',
     items: [
       {
-        icon: 'code',
         title: 'Full-\u2060Stack Development',
         text: 'Build modern React and TypeScript applications with clean interfaces, maintainable code, and automated tests.',
       },
       {
-        icon: 'layout',
         title: 'WordPress Development',
         text: 'Develop polished, responsive business websites with Elementor, custom CSS, and tailored layouts.',
       },
       {
-        icon: 'gauge',
         title: 'On-\u2060Page SEO & Performance',
         text: 'Strengthen search visibility through optimized metadata, strategic internal linking, and performance improvements.',
       },
@@ -358,7 +346,6 @@ export const experience: {
   period: string;
   location: string;
   text: string;
-  icon: IconName;
   current?: boolean;
   tags: string[];
 }[] = [
@@ -368,7 +355,6 @@ export const experience: {
     period: 'Sep 2026 – Present',
     location: 'Remote, USA',
     text: 'Engineering AI agents, RAG pipelines, and LLM-\u2060powered features across backend and frontend systems.',
-    icon: 'agent',
     current: true,
     tags: ['AI Agents', 'RAG', 'LLM Features'],
   },
@@ -378,7 +364,6 @@ export const experience: {
     period: 'Dec 2025 – Apr 2026',
     location: 'Islamabad, Pakistan',
     text: 'Built and customized responsive WordPress websites and strengthened on-\u2060page SEO for client projects.',
-    icon: 'layout',
     tags: ['WordPress', 'On-\u2060Page SEO'],
   },
 ];

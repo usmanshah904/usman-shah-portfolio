@@ -1,127 +1,114 @@
 # Usman Shah — Portfolio
 
-A one-page portfolio built with Vite, React, TypeScript, and plain CSS modules.
+The personal portfolio of **Usman Shah, Gen AI Engineer & Web Developer**, live at
+**[usmanshah.dev](https://usmanshah.dev)**.
 
-> **📄 Resume:** your resume is at **`public/Usman_Resume.pdf`**. The "View resume" buttons open it
-> in a new tab. To update it, replace that file with a new PDF of the same name.
+A one-page site built with Vite, React 19, TypeScript and plain CSS Modules, prerendered to static
+HTML at build time and hosted on Vercel. Its only runtime dependencies are `react` and `react-dom`.
 
-## Edit your content
+> **Working on this project with Claude Code?** Read [`plan.md`](plan.md) (the standing design and
+> content rules, loaded automatically through `CLAUDE.md`) and
+> [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) (full handover: history, decisions, pending work).
 
-All text, links, projects, skills, and experience live in one file:
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 20.11 or newer.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173 (development, no prerender)
+```
+
+To check the production version, which is what visitors get:
+
+```bash
+npm run build      # type-check, client build, server build, prerender into dist/
+npm run preview    # serve dist/ on http://localhost:4173
+```
+
+`npm run build` must finish with `Prerendered dist/index.html` and no errors or warnings.
+
+## Edit the content
+
+All text, links, projects, skills and experience live in one file:
 
 ```
 src/data/content.ts
 ```
 
-Change the text there and save. You do not need to touch the layout files.
+- **Projects** are case studies: `challenge`, `built` (bullets), `stack`, `output`, `media` (tabs of
+  real screenshots or diagrams from `public/projects/`), plus `github` and/or `url`. Add a `url`
+  only when a public site exists; it shows a **Visit site** button.
+- `category` is `'genai'`, `'software'` or `'web'` and drives the filter tabs.
+- Section headings and intros are in `sections`.
+- Hyphenated words carry a word joiner (written `-⁠`, for example `LLM-⁠powered`) so they
+  never split at line ends. Keep it when editing those words.
 
-- To add a project, copy one of the `{ ... }` blocks in `projects` and edit it.
-  Add a `url` only if there is a public link; without it, no "Visit site" link is shown.
-- `category` must be `'genai'` or `'web'` (this drives the filter tabs).
+The hero's rotating showcase of project outputs is defined in `src/components/Hero.tsx`. The page
+title, description and share text are in `index.html`.
 
-- Section headings and short intros are in `sections`.
+## Resume
 
-Page title, description, and share-preview text are in `index.html`.
+`public/Usman_Resume.pdf` is opened by the **View resume** buttons. To update it, replace that
+file with a new PDF of the same name.
 
-## Contact form setup (2 minutes, free)
+## Contact form
 
-The contact form works out of the box: until it is connected, pressing
-**Send message** opens the visitor's email app with their message filled in.
-
-To receive messages **directly in your inbox** instead:
-
-1. Go to https://web3forms.com, enter `sssusmanshah@gmail.com`, and get your free **Access Key**
-   (it arrives by email).
-2. Open `src/data/content.ts`, find `contactForm`, and paste the key:
-
-   ```ts
-   web3formsAccessKey: 'your-access-key-here',
-   ```
-
-3. Save and redeploy. Messages now arrive in your Gmail.
-
-This key is designed to be public (it can only send form messages to your
-email), so it is safe to keep in the code.
-
-## Run it locally
-
-You need [Node.js](https://nodejs.org) 20 or newer.
-
-```bash
-npm install
-npm run dev
-```
-
-Then open http://localhost:5173.
-
-To check the production version:
-
-```bash
-npm run build
-npm run preview
-```
+The form sends through [Web3Forms](https://web3forms.com) to `sssusmanshah@gmail.com`. The access
+key is in `contactForm.web3formsAccessKey` in `src/data/content.ts`; it is public by design (it can
+only send messages to that inbox). If the key is removed, the form falls back to opening the
+visitor's email app with the message filled in.
 
 ## Project structure
 
 ```
-index.html              Page title, meta tags, font loading
-public/                 favicon.svg (logo), robots.txt, Usman_Resume.pdf
-src/data/content.ts     All website text
-src/components/         One component (+ .module.css) per section;
-                        Contact.tsx + ContactForm.tsx = contact section and form
-src/styles/global.css   Colors (light + dark), font (Outfit), buttons, cards, motion
+index.html                 title, meta and Open Graph tags, font preload, light-only colour scheme
+plan.md                    design and content rules for anyone (or any agent) changing the site
+PROJECT_CONTEXT.md         full handover: history, decisions, pending work, setup
+vercel.json                security headers (CSP and others) and cache rules
+public/
+  Usman_Resume.pdf         the resume
+  projects/                real project screenshots (WebP, with 640px phone versions) and
+                           architecture diagrams (SVG) shown in the Projects section
+  fonts/                   Montserrat (self-hosted) + OFL licence
+  favicon.svg, robots.txt, sitemap.xml
+scripts/prerender.mjs      writes the rendered page into dist/index.html after the build
+src/
+  data/content.ts          all website text and data
+  styles/global.css        design tokens (ink and sage), base styles, the button, motion rules
+  components/              one component + .module.css per section:
+                           Nav, Hero, TechStrip, About, Projects (+ ProjectMedia), Services,
+                           Skills, Experience, Contact (+ ContactForm), Footer,
+                           plus Button, Section (wrapper + reveal hook), Logo, Icon, imageSet
+  main.tsx                 loads global.css first, then hydrates the prerendered page
+  entry-server.tsx         server render used by the prerender step
 ```
 
-## How the build makes it fast
+## Design in brief
 
-- `npm run build` renders the whole page to HTML ahead of time (`src/entry-server.tsx` +
-  `scripts/prerender.mjs`), so visitors see content before any JavaScript runs.
-- The Outfit font is served from this site (`public/fonts`), so there is no Google Fonts round trip.
-- `vercel.json` tells browsers to cache the hashed files and the font for a year.
+Light design only; ink `#1C2321` and sage `#3F6B55` on soft neutral grounds; one font
+(Montserrat, weights 400–600); one pill button style with a sage sweep; spacing on a 4px grid;
+real project outputs instead of decoration; subtle motion that respects reduced-motion settings.
+The full rules, and the reasons behind them, are in [`plan.md`](plan.md).
 
-## Deploy for free
+## How it stays fast
 
-The site is a static build (`npm run build` creates a `dist` folder), so both
-Vercel and Netlify work with no extra configuration.
+- The whole page is prerendered to HTML, so content shows before any JavaScript runs.
+- Montserrat is self-hosted and preloaded; there is no Google Fonts request.
+- Phones get 640px versions of the project screenshots; the first hero image loads with high
+  priority, the rest lazily.
+- Sections below the hero are laid out only when they come near the screen
+  (`content-visibility: auto`).
+- Hashed assets and fonts are cached for a year, project images for a week (`vercel.json`).
 
-First put the project on GitHub: create an empty repository on github.com, then
-in this folder run:
+Lighthouse on the live site (November 2026): desktop 100 in every category; mobile 95–99
+performance and 100 for accessibility, best practices and SEO.
 
-```bash
-git init
-git add .
-git commit -m "Portfolio"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/portfolio.git
-git push -u origin main
-```
+## Deploy
 
-### Option A: Vercel
+Every push to `main` on GitHub
+([usmanshah904/usman-shah-portfolio](https://github.com/usmanshah904/usman-shah-portfolio))
+deploys automatically on Vercel in about a minute. The domain `usmanshah.dev` (registered at
+Porkbun) points to Vercel; `www` and plain `http` redirect to `https://usmanshah.dev`.
 
-1. Go to https://vercel.com and sign in with GitHub.
-2. Click **Add New → Project** and import your portfolio repository.
-3. Vercel detects **Vite** automatically (build command `npm run build`, output `dist`).
-4. Click **Deploy**. You get a free address like `your-project.vercel.app`.
-
-### Option B: Netlify
-
-1. Go to https://app.netlify.com and sign in with GitHub.
-2. Click **Add new site → Import an existing project** and pick the repository.
-3. Build command: `npm run build`. Publish directory: `dist`.
-4. Click **Deploy**. You get a free address like `your-project.netlify.app`.
-
-**No GitHub?** On Netlify you can also run `npm run build` and drag the `dist`
-folder onto https://app.netlify.com/drop.
-
-After setup, every `git push` to `main` redeploys the site automatically.
-
-## Connect a custom domain later
-
-1. Buy a domain from any registrar (Namecheap, Cloudflare, GoDaddy, etc.).
-2. **Vercel:** Project → **Settings → Domains** → add your domain.
-   **Netlify:** Site → **Domain management → Add a domain**.
-3. The dashboard shows the DNS records to add. Usually:
-   - Root domain (`yourname.com`): an **A record** pointing to the IP they give you.
-   - `www`: a **CNAME record** pointing to the address they give you.
-4. Add those records in your registrar's DNS settings and save.
-5. Wait a few minutes (sometimes up to 24 hours). HTTPS is set up for free automatically.
+After significant content changes, update `<lastmod>` in `public/sitemap.xml`.

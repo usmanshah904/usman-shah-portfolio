@@ -20,6 +20,8 @@ listed here unless he asks for it.
 
 | Path | What |
 | --- | --- |
+| `PROJECT_CONTEXT.md` | Full handover for a new session: history, decisions and reasons, pending work, problems solved, new-machine setup. Keep it current when something notable changes. |
+| `README.md` | Human-facing overview: run, edit, structure, deploy. |
 | `src/data/content.ts` | **All text and data**: profile links, hero, about, services, projects, skills, experience, contact, footer, section headings, Web3Forms key. Edit content here, not in components. |
 | `src/components/` | One component per section: `Nav`, `Hero`, `TechStrip`, `About`, `Projects` (+ `ProjectMedia`), `Services`, `Skills`, `Experience`, `Contact` (+ `ContactForm`), `Footer`, plus `Button` (`ButtonLink`), `Logo`, `Icon`, `Section` (shared section wrapper + `useReveal`). |
 | `src/styles/global.css` | Design tokens (ink and sage colours, Montserrat, radii), base styles, section grounds, the pill button, tags, link underline, reveal/stagger motion, reduced-motion rules. |
